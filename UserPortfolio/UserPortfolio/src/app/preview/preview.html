@@ -1,0 +1,49 @@
+<p>preview works!</p>
+<div id="resume" class="container">
+  <div class="header">
+    <img src="shahrukh.jpg" alt="Profile Photo" id="profileImg">
+    <h1>{{ resumeData.name || 'Your Name' }}</h1>
+    <p>{{ resumeData.achievement_summary || 'Your professional summary will appear here.' }}</p>
+  </div>
+
+  <div class="info">
+    <div><i class="fas fa-envelope"></i> <span>{{ resumeData.email || 'your.email@example.com' }}</span></div>
+    <div><i class="fas fa-phone"></i> <span>{{ resumeData.phone || '+91-0000000000' }}</span></div>
+    <div><i class="fas fa-map-marker-alt"></i> <span>{{ resumeData.address || 'Your address' }}</span></div>
+    <div><i class="fas fa-calendar-alt"></i> <span>{{ resumeData.dob || 'Your DOB' }}</span></div>
+  </div>
+
+  <div class="section">
+    <h2>Experience</h2>
+    <p>{{ resumeData.experience || 'Your experience details go here.' }}</p>
+  </div>
+
+  <div class="section">
+    <h2>Skills</h2>
+    <p>{{ resumeData.skills || 'Your skills go here.' }}</p>
+  </div>
+
+  <div class="section">
+    <h2>Awards</h2>
+    <p>{{ resumeData.awards || 'Awards you’ve received.' }}</p>
+  </div>
+
+  <div class="section">
+    <h2>Project</h2>
+    <p>{{ resumeData.project || 'Project info here.' }}</p>
+  </div>
+
+  <div class="section">
+    <h2>Education</h2>
+    <p>{{ resumeData.education || 'Education info here.' }}</p>
+  </div>
+
+  <div class="section">
+    <h2>Achievements</h2>
+    <p>{{ resumeData.achievements || 'Your achievements go here.' }}</p>
+  </div>
+
+  <div style="display: flex; justify-content: center; margin-top: 20px;">
+    <button type="button" class="no-print" (click)="downloadPDF()">Download PDF</button>
+  </div>
+</div>

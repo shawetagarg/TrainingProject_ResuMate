@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Professional Resume - ResuMate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="ResumeStyle.css" />
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div id="resume" class="container">
+        <div class="header">
+            <img src="shahrukh.jpg" alt="Profile Photo" id="profileImg">
+            <h1 id="name">Your Name</h1>
+            <p id="summary">Your professional summary will appear here.</p>
+        </div>
+
+        <div class="info">
+            <div><i class="fas fa-envelope"></i> <span id="email">your.email@example.com</span></div>
+            <div><i class="fas fa-phone"></i> <span id="phone">+91-0000000000</span></div>
+            <div><i class="fas fa-map-marker-alt"></i> <span id="address">Your address</span></div>
+            <div><i class="fas fa-calendar-alt"></i> <span id="dob">Your DOB</span></div>
+        </div>
+
+        <div class="section">
+            <h2>Experience</h2>
+            <p id="experience">
+                Your experience details go here.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Skills</h2>
+            <p id="skills">
+                Your skills go here.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Awards</h2>
+            <p id="awards">
+                Awards you’ve received.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Project</h2>
+            <p id="project">
+                Project info here.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Eduction</h2>
+            <p id="certifications">
+                Eduction info here.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Achievements</h2>
+            <p id="achievements">
+                Your achievements go here.
+            </p>
+        </div>
+            <div style="display: flex; justify-content: center; margin-top: 20px;">
+<button class="no-print" style="border: none; background: none;">
+  <img src="download-icon.png" alt="Download" width="60" height="60" onclick="downloadPDF()"></button>
+</div>
+    </div>
+
+ <script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Get resumeId from URL
+    const params = new URLSearchParams(window.location.search);
+    const resumeId = params.get('id');
+
+    // Fetch resume data from backend
+    fetch(`http://localhost:5000/api/resume/${resumeId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (!data) return;
+
+            document.getElementById('name').innerText = data.name || 'Your Name';
+            document.getElementById('summary').innerText = data.achievementSummary || 'Your professional summary will appear here.';
+            document.getElementById('email').innerText = data.email || 'your.email@example.com';
+            document.getElementById('phone').innerText = data.phone || '+91-0000000000';
+            document.getElementById('address').innerText = data.address || 'Your address';
+            document.getElementById('dob').innerText = data.dob || 'Your DOB';
+            document.getElementById('experience').innerText = data.experience || 'Your experience details go here.';
+            document.getElementById('skills').innerText = data.skills || 'Your skills go here.';
+            document.getElementById('awards').innerText = data.awards || 'Awards you’ve received.';
+            document.getElementById('project').innerText = data.message || 'Project info here.';
+            document.getElementById('certifications').innerText = data.certifications || 'Certification info here.';
+            document.getElementById('achievements').innerText = data.achievements || 'Your achievements go here.';
+        })
+        .catch(err => {
+            console.error('Error fetching resume:', err);
+          
+        });
+});
+</script>
+
+
+<script>
+  function downloadPDF() {
+    const button = document.querySelector('.no-print');
+    button.style.display = 'none'; 
+
+    const element = document.getElementById('resume');
+    const opt = {
+      margin:       [0, 0, 0, 0],
+      filename:     'My_Resume.pdf',
+      image:        { type: 'jpeg', quality: 0.98 },
+      html2canvas:  { scale: 2, scrollY: 0 },
+      jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+
+    html2pdf().set(opt).from(element).save().then(() => {
+      button.style.display = 'block'; 
+    });
+  }
+</script>
+
+
+
+</body>
+</html>

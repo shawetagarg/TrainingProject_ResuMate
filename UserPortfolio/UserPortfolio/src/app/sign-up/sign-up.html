@@ -1,0 +1,50 @@
+<div class="fullscreen-bg">
+  <div class="signup-card">
+    <img src="/assets/TPDDL_LOGO.png" alt="Logo" />
+    <h2>Create an Account</h2>
+
+    <form [formGroup]="signUpForm" (ngSubmit)="submitForm()">
+
+      <!-- Full Name -->
+      <div class="mb-3 text-start">
+        <label for="fullName" class="form-label">Full Name</label>
+        <input type="text" id="fullName" formControlName="fullName"
+          class="form-control"
+          [ngClass]="{'is-invalid': (signUpForm.controls['fullName']?.touched || isFormSubmitted) && signUpForm.controls['fullName']?.invalid}"
+          placeholder="Enter your full name" />
+        <div class="invalid-feedback" *ngIf="(signUpForm.fullName?.touched || isFormSubmitted) && signUpForm.fullName.errors?.['required']">
+          Full Name is required
+        </div>
+      </div>
+
+      <!-- User ID -->
+      <div class="mb-3 text-start">
+        <label for="userId" class="form-label">User ID</label>
+        <input type="text" id="userId" formControlName="userId"
+          class="form-control"
+          [ngClass]="{'is-invalid': (signUpForm.controls['userId']?.touched || isFormSubmitted) && signUpForm.controls['userId']?.invalid}"
+          placeholder="Choose a user ID" />
+        <div class="invalid-feedback" *ngIf="(signUpForm.userId?.touched || isFormSubmitted) && signUpForm.userId.errors?.['required']">
+          User ID is required
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-4 text-start">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" formControlName="password"
+          class="form-control"
+          [ngClass]="{'is-invalid': (signUpForm.controls['password']?.touched || isFormSubmitted) && signUpForm.controls['password']?.invalid}"
+          placeholder="Create a password" />
+        <div class="invalid-feedback" *ngIf="(signUpForm.password?.touched || isFormSubmitted) && signUpForm.password.errors?.['required']">
+          Password is required
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary">Sign Up</button>
+      </div>
+    </form>
+  </div>
+</div>

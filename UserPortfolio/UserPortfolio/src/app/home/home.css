@@ -1,0 +1,64 @@
+:host {
+    display: block;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  #particles-js {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+  }
+  
+  .content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 1;
+  }
+  
+  h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+  }
+  
+  p {
+    font-size: 1.5rem;
+  }
+  
+  .start-btn {
+    margin-top: 30px;
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(to right, #0072ff, #00c6ff);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  
+  .start-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .logo {
+    max-width: 150px;
+    margin-bottom: 20px;
+  }

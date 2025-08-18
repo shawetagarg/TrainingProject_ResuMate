@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Swati Marwari",
+    "email": "swati@example.com",
+    "address": "Delhi, India",
+    "phone": "9876543210"
+  },
+  {
+    "name": "Preeti",
+    "email": "preeti@example.com",
+    "address": "Mumbai, India",
+    "phone": "9123456780"
+  },
+  {
+    "name": "Aarushi Gupta",
+    "email": "aarushi@example.com",
+    "address": "Pune, India",
+    "phone": "9988776655"
+  },
+  {
+    "name": "Shaweta Garg",
+    "email": "shaweta@example.com",
+    "address": "Jaipur, India",
+    "phone": "9090909090"
+  }
+]

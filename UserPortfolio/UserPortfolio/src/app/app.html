@@ -1,0 +1,61 @@
+<!-- ▸ app.component.html (or wherever your navbar lives) -->
+
+
+
+
+<!-- Keep the router outlet below the navbar -->
+<router-outlet></router-outlet>
+
+
+
+<!-- 
+  <div class="container-fluid">
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+  
+  <li class="nav-item"><a routerLink="user" routerLinkActive="active">Build Resume</a></li>
+  <li class="nav-item"><a routerLink="admin" routerLinkActive="active">Admin</a></li>
+  
+</ul>
+</div>
+
+<div class="container-fluid">
+  <router-outlet></router-outlet>
+</div> -->
+
+<!-- <div class="container">
+  <button (click)="showLifecycle=false">Hide Lifecycle</button>
+  <button (click)="firstName='Seema'">Change First Name</button>
+  <button (click)="changeName()">Change Name</button>
+  <button (click)="changeReference()">Change Reference</button>
+  <app-lifecycle
+    *ngIf="showLifecycle"
+    [person]="personObj"
+    [fname]="firstName"
+  ></app-lifecycle>
+</div>
+
+ ngOnChanges is called before ngOnInit because ngOnChanges 
+is responsible for assigning the initial vaiue to input -->
+
+<!-- ngOnChanges is called before ngOnInit during the component
+ initialization phase. After that, ngOnChanges is called 
+ every time an input property changes, while ngOnInit is
+  only called once. -->
+
+<!-- <div class="container">
+  <app-lifecycle2></app-lifecycle2>
+</div> -->
+
+<!-- <div class="container">
+  <app-child
+    [country]="countryFromParent"
+    (countryFromChild)="recievedCountry($event)"
+  ></app-child>
+  value coming from child- {{ childCountry }}
+</div> -->
+
+<!-- <div class="container">
+  <app-content-and-view-child>
+    <p #projectedParagraph>Hello !!</p>
+  </app-content-and-view-child>
+</div> -->

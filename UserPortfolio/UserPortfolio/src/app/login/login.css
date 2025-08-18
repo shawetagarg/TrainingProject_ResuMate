@@ -1,0 +1,69 @@
+.fullscreen-bg {
+  background-image: url('/assets/First-screen-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* so it looks good on small screens */
+}
+
+.login-form {
+  background: rgba(255, 255, 255, 0.95); /* slight transparency */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.login-form h2 {
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.login-form img.logo {
+  width: 100px;
+  margin-bottom: 15px;
+}
+
+.login-form .form-control {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.login-form .form-control:focus {
+  border-color: #3f51b5;
+  box-shadow: 0 0 5px rgba(63, 81, 181, 0.4);
+}
+
+.login-form .btn-primary {
+  background-color: #3f51b5;
+  border: none;
+  transition: 0.3s;
+}
+
+.login-form .btn-primary:hover {
+  background-color: #303f9f;
+}
+
+.login-form .btn-outline-secondary:hover {
+  background-color: #f1f1f1;
+}
+
+.login-form .small a {
+  color: #3f51b5;
+  text-decoration: none;
+}
+
+.login-form .small a:hover {
+  text-decoration: underline;
+}

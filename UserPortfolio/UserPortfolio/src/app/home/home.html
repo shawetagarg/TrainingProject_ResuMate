@@ -1,0 +1,10 @@
+<div id="particles-js"></div>
+
+<div class="content">
+    <img src="assets/cv (1).png" alt="Logo" class="logo" />
+  <h1>Build Your Resume</h1>
+  <p>Create a stunning professional resume in minutes</p>
+  <button class="start-btn" (click)="navigateToUser()">Build Resume</button>
+  <button class="start-btn" style="margin-left: 10px;" *ngIf="isAdmin" (click)="navigateToAdmin()">Admin</button>
+</div>
+
